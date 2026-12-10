@@ -51,17 +51,17 @@ const DEFAULT_COMPLETION_COMMENT = "Spec updated by Spec Gardener.";
 const AGENT_CONFIGS: Record<string, AgentConfig> = {
   claude: {
     name: "claude",
-    package: "@anthropic-ai/claude-code@2.1.330",
+    package: "@anthropic-ai/claude-code@2.1.335",
     args: ["--dangerously-skip-permissions", "--allowed-tools", "Read,Glob,Grep,Bash", "--print"],
   },
   codex: {
     name: "codex",
-    package: "@openai/codex@0.171.0",
+    package: "@openai/codex@0.173.0",
     args: ["exec", "--dangerously-bypass-approvals-and-sandbox"],
   },
   gemini: {
     name: "gemini",
-    package: "@google/gemini-cli@0.70.0",
+    package: "@google/gemini-cli@0.72.0",
     args: ["--approval-mode", "yolo"],
   },
 };
