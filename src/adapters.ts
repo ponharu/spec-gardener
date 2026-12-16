@@ -61,7 +61,7 @@ const AGENT_CONFIGS: Record<string, AgentConfig> = {
   },
   gemini: {
     name: "gemini",
-    package: "@google/gemini-cli@0.72.0",
+    package: "@google/gemini-cli@0.73.0",
     args: ["--approval-mode", "yolo"],
   },
 };
