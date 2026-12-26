@@ -1,9 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboardAutoclose": true,
+  "dependencyDashboard": {
+    "autoclose": true
+  },
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
+    "group:allNonMajor",
     ":approveMajorUpdates",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
@@ -25,9 +27,10 @@
   "separateMultipleMajor": true,
   "timezone": "Asia/Tokyo",
   "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
   "vulnerabilityAlerts": {
     "enabled": true,
-    "minimumReleaseAge": "0 days",
+    "minimumReleaseAge": "7 days",
     "dependencyDashboardApproval": false,
     "automerge": false
   },
