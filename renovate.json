@@ -45,7 +45,7 @@
     "automerge": true
   },
   "rangeStrategy": "pin",
-  "schedule": ["after 10pm every weekday", "before 3am every weekday"],
+  "schedule": ["* 0-5 * * *"],
   "customManagers": [
     {
       "customType": "regex",
