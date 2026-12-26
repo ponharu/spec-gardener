@@ -1,43 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboard": {
-    "autoclose": true
-  },
-  "extends": [
-    "config:recommended",
-    "group:allNonMajor",
-    ":approveMajorUpdates",
-    ":semanticCommits",
-    "helpers:pinGitHubActionDigests"
-  ],
-  "labels": ["dependencies"],
-  "packageRules": [
-    {
-      "description": "Require manual review before merging dependency updates",
-      "matchPackageNames": ["*"],
-      "automerge": false
-    },
-    {
-      "matchUpdateTypes": ["major"],
-      "reviewers": ["ponharu"]
-    }
-  ],
+  "extends": ["github>ponharu/pkgflare//.github/renovate-shared"],
   "rangeStrategy": "pin",
   "schedule": ["after 10pm every weekday", "before 3am every weekday"],
-  "separateMultipleMajor": true,
-  "timezone": "Asia/Tokyo",
-  "minimumReleaseAge": "7 days",
-  "internalChecksFilter": "strict",
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "minimumReleaseAge": "7 days",
-    "dependencyDashboardApproval": false,
-    "automerge": false
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["before 4am on monday"]
-  },
   "customManagers": [
     {
       "customType": "regex",
