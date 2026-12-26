@@ -1,40 +1,51 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboardAutoclose": true,
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
-    ":approveMajorUpdates",
+    "group:allNonMajor",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
+  "dependencyDashboard": {
+    "autoclose": true
+  },
   "labels": ["dependencies"],
+  "timezone": "Asia/Tokyo",
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "platformAutomerge": true,
+  "automergeType": "pr",
+  "separateMultipleMajor": true,
   "packageRules": [
     {
-      "description": "Require manual review before merging dependency updates",
-      "matchPackageNames": ["*"],
-      "automerge": false
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     },
     {
       "matchUpdateTypes": ["major"],
-      "reviewers": ["ponharu"]
+      "groupName": null,
+      "reviewers": ["ponharu"],
+      "automerge": false
     }
   ],
-  "rangeStrategy": "pin",
-  "schedule": ["after 10pm every weekday", "before 3am every weekday"],
-  "separateMultipleMajor": true,
-  "timezone": "Asia/Tokyo",
-  "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
     "enabled": true,
     "minimumReleaseAge": "0 days",
-    "dependencyDashboardApproval": false,
+    "schedule": [],
+    "groupName": null,
+    "prCreation": "immediate",
+    "reviewers": ["ponharu"],
     "automerge": false
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 4am on monday"]
+    "schedule": ["before 4am on monday"],
+    "minimumReleaseAge": null,
+    "automerge": true
   },
+  "rangeStrategy": "pin",
+  "schedule": ["after 10pm every weekday", "before 3am every weekday"],
   "customManagers": [
     {
       "customType": "regex",
