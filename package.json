@@ -40,7 +40,7 @@
     "@semantic-release/commit-analyzer": "14.0.0",
     "@semantic-release/exec": "8.0.1",
     "@semantic-release/github": "13.0.2",
-    "@semantic-release/release-notes-generator": "14.1.1",
+    "@semantic-release/release-notes-generator": "15.0.1",
     "bun-types": "1.5.0",
     "conventional-changelog-conventionalcommits": "10.4.3",
     "lefthook": "2.3.3",
